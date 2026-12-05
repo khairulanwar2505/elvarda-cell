@@ -58,6 +58,8 @@
   <div>
     <button class="btn-sm btn-orange" onclick="muatDataSheets()">Refresh Data</button>
     <button class="btn-sm btn-green" onclick="exportCSV()">Download CSV</button>
+    <button class="btn-sm" style="background:#8b5cf6" onclick="pulihkanDataLama()">Pulihkan Data Lama</button>
+    <button class="btn-sm" style="background:#8b5cf6" onclick="pulihkanDataLama()">Pulihkan Data Lama</button>
   </div>
 </div>
 
@@ -628,6 +630,45 @@ function exportCSV() {
 renderTabel();
 renderRekapHutang();
 muatDataSheets();
+function pulihkanDataLama() {
+  var lama = JSON.parse(localStorage.getItem('elvarda_trx') || '[]');
+  if (lama.length === 0) {
+    alert('Tidak ada data transaksi lama yang tersimpan di memori HP ini.');
+    return;
+  }
+  if (!confirm('Ditemukan ' + lama.length + ' transaksi lama di memori HP. Kirim semua ke Google Sheets sekarang?')) return;
+
+  var terkirim = 0;
+  for (var i = lama.length - 1; i >= 0; i--) {
+    var t = lama[i];
+    var payload = {
+      action: 'ADD',
+      data: {
+        id: String(t.id || Date.now() + i),
+        waktu: t.waktu || '',
+        kategori: t.kategori || 'PULSA',
+        produk: t.produk || '',
+        nomor: t.nomor || '',
+        pembeli: t.pembeli || 'Umum',
+        modal: Number(t.modal) || 0,
+        jual: Number(t.jual) || 0,
+        laba: Number(t.laba) || 0,
+        status: t.status || 'CASH'
+      }
+    };
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(payload)
+    }).then(function() {
+      terkirim++;
+      if (terkirim === lama.length) {
+        alert('Berhasil memulihkan ' + terkirim + ' transaksi ke Google Sheets!');
+        setTimeout(muatDataSheets, 1500);
+      }
+    });
+  }
+}
 </script>
 </body>
 </html>

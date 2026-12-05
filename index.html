@@ -207,6 +207,7 @@ function muatDataSheets() {
 }
 
 function cariProduk() {
+  var kat = document.getElementById('kategori').value;
   var q = document.getElementById('produk').value.toLowerCase().trim();
   var box = document.getElementById('daftarSaran');
   box.innerHTML = '';
@@ -218,7 +219,19 @@ function cariProduk() {
   var cocok = [];
   for (var i = 0; i < dbProduk.length; i++) {
     var nama = String(dbProduk[i].nama || '');
-    if (nama.toLowerCase().indexOf(q) !== -1) {
+    var kProd = String(dbProduk[i].kategori || '').toUpperCase();
+    var nUp = nama.toUpperCase();
+
+    var pasKat = false;
+    if (kat === 'PLN') {
+      pasKat = (kProd.indexOf('PLN') !== -1 || nUp.indexOf('PLN') !== -1);
+    } else if (kat === 'DATA') {
+      pasKat = (kProd.indexOf('DATA') !== -1 || kProd.indexOf('KUOTA') !== -1 || nUp.indexOf('DATA') !== -1 || nUp.indexOf('GB') !== -1);
+    } else {
+      pasKat = (kProd.indexOf('PULSA') !== -1 && nUp.indexOf('DATA') === -1 && nUp.indexOf('GB') === -1);
+    }
+
+    if (pasKat && nama.toLowerCase().indexOf(q) !== -1) {
       cocok.push(dbProduk[i]);
       if (cocok.length >= 25) break;
     }

@@ -227,8 +227,8 @@ function cariProduk() {
       pasKat = (kProd.indexOf('PLN') !== -1 || nUp.indexOf('PLN') !== -1);
     } else if (kat === 'DATA') {
       pasKat = (kProd.indexOf('DATA') !== -1 || kProd.indexOf('KUOTA') !== -1 || nUp.indexOf('DATA') !== -1 || nUp.indexOf('GB') !== -1);
-    } else {
-      pasKat = (kProd.indexOf('PULSA') !== -1 && nUp.indexOf('DATA') === -1 && nUp.indexOf('GB') === -1);
+        } else {
+      pasKat = (kProd.indexOf('DATA') === -1 && kProd.indexOf('KUOTA') === -1 && kProd.indexOf('PLN') === -1 && nUp.indexOf('DATA') === -1 && nUp.indexOf('GB') === -1 && nUp.indexOf('PLN') === -1);
     }
 
     if (pasKat && nama.toLowerCase().indexOf(q) !== -1) {

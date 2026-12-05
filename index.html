@@ -6,32 +6,37 @@
 <title>Kasir ELVARDA CELL</title>
 <style>
   body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; margin: 0; padding: 15px; color: #333; }
-  .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 18px 20px; border-radius: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 18px; border-radius: 12px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
   .header h1 { margin: 0; font-size: 22px; }
-  .status-sync { font-size: 12px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; display: inline-block; margin-top: 4px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .card { background: white; padding: 14px 18px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid #2563eb; }
+  .status-pill { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 6px; background: rgba(255,255,255,0.2); }
+  .status-ok { background: #16a34a; color: white; }
+  .status-err { background: #dc2626; color: white; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: white; padding: 14px 16px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid #2563eb; }
   .card.kredit { border-left-color: #dc2626; }
   .card.laba { border-left-color: #16a34a; }
-  .card h3 { margin: 0 0 5px; font-size: 12px; color: #666; text-transform: uppercase; }
+  .card h3 { margin: 0 0 4px; font-size: 12px; color: #666; text-transform: uppercase; }
   .card p { margin: 0; font-size: 20px; font-weight: bold; }
-  .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
   @media(max-width: 850px) { .grid { grid-template-columns: 1fr; } }
-  .box { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .box { background: white; padding: 18px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; }
   label { display: block; margin-top: 10px; font-weight: 600; font-size: 13px; }
-  input, select, button { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+  input, select, button { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
   button { background: #2563eb; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 14px; }
   button:hover { background: #1d4ed8; }
-  button:disabled { background: #94a3b8; cursor: not-allowed; }
   button.btn-green { background: #16a34a; }
+  button.btn-orange { background: #ea580c; }
   button.btn-red { background: #ef4444; }
-  button.btn-orange { background: #d97706; }
-  button.btn-sm { padding: 5px 10px; font-size: 12px; width: auto; margin: 0 4px 0 0; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-  .tab-btn { background: #e2e8f0; color: #334155; margin: 0; width: auto; padding: 8px 14px; font-size: 13px; border-radius: 6px; }
+  button.btn-sm { padding: 6px 10px; font-size: 12px; width: auto; margin: 0 4px 0 0; }
+  .autocomplete-wrap { position: relative; }
+  .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #94a3b8; border-radius: 8px; max-height: 220px; overflow-y: auto; z-index: 999; box-shadow: 0 8px 16px rgba(0,0,0,0.15); display: none; }
+  .autocomplete-item { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13px; }
+  .autocomplete-item:hover { background: #eff6ff; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  .tab-btn { background: #f1f5f9; color: #475569; margin: 0; padding: 8px 14px; width: auto; border-radius: 8px; font-size: 13px; }
   .tab-btn.active { background: #2563eb; color: white; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-  th, td { padding: 10px 8px; border-bottom: 1px solid #eee; text-align: left; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid #eee; text-align: left; }
   th { background: #f8fafc; font-weight: 600; }
   .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block; margin-right: 4px; }
   .bg-cash { background: #dcfce7; color: #166534; }
@@ -39,11 +44,7 @@
   .kat-pulsa { background: #e0e7ff; color: #3730a3; }
   .kat-data { background: #fef3c7; color: #92400e; }
   .kat-pln { background: #cffafe; color: #155e75; }
-  .info-harga { background: #eff6ff; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 13px; border: 1px solid #bfdbfe; }
-  .autocomplete-wrap { position: relative; }
-  .autocomplete-list { position: absolute; z-index: 99; top: 100%; left: 0; right: 0; background: white; border: 1px solid #cbd5e1; border-radius: 6px; max-height: 220px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; }
-  .autocomplete-item { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
-  .autocomplete-item:hover { background: #eff6ff; }
+  .info-harga { background: #eff6ff; padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 13px; border: 1px solid #bfdbfe; }
 </style>
 </head>
 <body>
@@ -52,10 +53,10 @@
   <div>
     <h1>ELVARDA CELL</h1>
     <small>Sistem Kasir Pulsa, Paket Data & Token Listrik PLN</small><br>
-    <span class="status-sync" id="syncStatus">Menghubungkan ke Google Sheets...</span>
+    <span id="statusKoneksi" class="status-pill">Menghubungkan ke Google Sheets...</span>
   </div>
   <div>
-    <button class="btn-sm btn-orange" onclick="muatDataCloud()">Refresh Data</button>
+    <button class="btn-sm btn-orange" onclick="muatDataSheets()">Refresh Data</button>
     <button class="btn-sm btn-green" onclick="exportCSV()">Download CSV</button>
   </div>
 </div>
@@ -76,10 +77,10 @@
       <option value="PLN">Token Listrik PLN</option>
     </select>
 
-    <label>Cari / Pilih Produk (385 Database)</label>
+    <label>Cari / Pilih Produk (<span id="jmlProd">0</span> Database)</label>
     <div class="autocomplete-wrap">
-      <input type="text" id="produk" placeholder="Ketik nama produk (misal: TSEL 50 / PLN 20)..." oninput="cariProdukAuto()" autocomplete="off">
-      <div class="autocomplete-list" id="autoList"></div>
+      <input type="text" id="produk" placeholder="Ketik nama produk (misal: TELKOMSEL 50 / PLN 20)..." oninput="cariProduk()" onfocus="cariProduk()" autocomplete="off">
+      <div id="daftarSaran" class="autocomplete-list"></div>
     </div>
 
     <label id="labelNomor">Nomor HP Tujuan</label>
@@ -103,27 +104,27 @@
     <input type="number" id="jual" placeholder="Otomatis terisi...">
 
     <label>Nama Pembeli (Wajib diisi jika Kredit)</label>
-    <input type="text" id="pembeli" list="daftarNamaPembeli" placeholder="Umum / Ketik nama pelanggan...">
-    <datalist id="daftarNamaPembeli"></datalist>
+    <input type="text" id="pembeli" list="listPelanggan" placeholder="Umum / Ketik nama pelanggan...">
+    <datalist id="listPelanggan"></datalist>
 
     <button id="btnSimpan" onclick="simpanTransaksi()">Simpan Transaksi</button>
   </div>
 
   <div class="box">
     <div class="tabs">
-      <button class="tab-btn active" id="tabBtnTrx" onclick="gantiTab('TRX')">Riwayat Transaksi</button>
-      <button class="tab-btn" id="tabBtnRekap" onclick="gantiTab('REKAP')">Rekap Hutang per Nama</button>
+      <button id="tabBtnTrx" class="tab-btn active" onclick="gantiTab('TRX')">Riwayat Transaksi</button>
+      <button id="tabBtnHutang" class="tab-btn" onclick="gantiTab('HUTANG')">Rekap Hutang per Nama</button>
     </div>
 
     <div id="panelTrx">
       <div style="display:flex; gap:8px;">
-        <select id="filterKat" onchange="renderTabel()" style="width:35%;">
+        <select id="filterKat" onchange="renderTabel()" style="width:36%;">
           <option value="SEMUA">Semua Kategori</option>
           <option value="PULSA">Pulsa Reguler</option>
           <option value="DATA">Paket Data</option>
           <option value="PLN">Token PLN</option>
         </select>
-        <input type="text" id="cari" placeholder="Cari pembeli, produk, nomor..." onkeyup="renderTabel()" style="width:65%;">
+        <input type="text" id="cari" placeholder="Cari pembeli, produk, nomor..." onkeyup="renderTabel()" style="width:64%;">
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -143,20 +144,19 @@
       </div>
     </div>
 
-    <div id="panelRekap" style="display:none;">
-      <input type="text" id="cariRekap" placeholder="Cari nama pelanggan yang kasbon..." onkeyup="renderRekap()">
+    <div id="panelHutang" style="display:none;">
+      <p style="font-size:13px; color:#64748b; margin-top:0;">Daftar akumulasi kasbon yang belum dilunasi per nama pelanggan:</p>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
               <th>Nama Pelanggan</th>
               <th>Jumlah Trx</th>
-              <th>Rincian Item Belum Lunas</th>
               <th>Total Hutang</th>
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody id="tabelRekapBody"></tbody>
+          <tbody id="tabelHutangBody"></tbody>
         </table>
       </div>
     </div>
@@ -164,120 +164,121 @@
 </div>
 
 <script>
-var API_URL = 'https://script.google.com/macros/s/AKfycbxG2TMrddok5hnS0yeM_r1Q-5EdibTDCc7wkQJLfdwy-t9eLxV-k3QqU9xyX_pBTQ-cRQ/exec';
-var dbProduk = [];
-var transaksi = [];
-var produkTerpilih = null;
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxG2TMrddok5hnS0yeM_r1Q-5EdibTDCc7wkQJLfdwy-t9eLxV-k3QqU9xyX_pBTQ-cRQ/exec';
+var dbProduk = JSON.parse(localStorage.getItem('elvarda_prod_cache')) || [];
+var transaksi = JSON.parse(localStorage.getItem('elvarda_trx_cache')) || [];
+var hargaCashTerpilih = 0;
+var hargaKreditTerpilih = 0;
 
 function formatRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 }
 
-function setStatus(teks, warna) {
-  var el = document.getElementById('syncStatus');
+function setStatus(teks, tipe) {
+  var el = document.getElementById('statusKoneksi');
   el.innerText = teks;
-  if (warna) el.style.background = warna;
+  el.className = 'status-pill ' + (tipe === 'ok' ? 'status-ok' : (tipe === 'err' ? 'status-err' : ''));
 }
 
-function muatDataCloud() {
-  setStatus('Menyinkronkan data dari Google Sheets...', 'rgba(234,179,8,0.4)');
-  fetch(API_URL)
+function muatDataSheets() {
+  setStatus('Menghubungkan ke Google Sheets...', '');
+  fetch(SCRIPT_URL, { method: 'GET', redirect: 'follow' })
     .then(function(res) { return res.json(); })
     .then(function(data) {
-      dbProduk = data.produk || [];
-      transaksi = data.transaksi || [];
-      setStatus('Terhubung Google Sheets (' + dbProduk.length + ' Produk)', 'rgba(22,163,74,0.5)');
-      perbaruiDatalistPembeli();
+      if (data && Array.isArray(data.produk)) {
+        dbProduk = data.produk;
+        localStorage.setItem('elvarda_prod_cache', JSON.stringify(dbProduk));
+      }
+      if (data && Array.isArray(data.transaksi)) {
+        transaksi = data.transaksi;
+        localStorage.setItem('elvarda_trx_cache', JSON.stringify(transaksi));
+      }
+      document.getElementById('jmlProd').innerText = dbProduk.length;
+      setStatus('Terhubung Google Sheets (' + dbProduk.length + ' Produk)', 'ok');
       renderTabel();
-      renderRekap();
+      renderRekapHutang();
     })
     .catch(function(err) {
-      setStatus('Gagal terhubung ke Google Sheets (Cek Internet)', 'rgba(220,38,38,0.6)');
+      document.getElementById('jmlProd').innerText = dbProduk.length;
+      setStatus('Mode Offline / Cek Izin Anyone di Apps Script', 'err');
+      renderTabel();
+      renderRekapHutang();
     });
 }
 
-function perbaruiDatalistPembeli() {
-  var dl = document.getElementById('daftarNamaPembeli');
-  dl.innerHTML = '';
-  var unik = {};
-  for (var i = 0; i < transaksi.length; i++) {
-    var nama = (transaksi[i].pembeli || '').trim();
-    if (nama && nama.toLowerCase() !== 'umum' && !unik[nama.toLowerCase()]) {
-      unik[nama.toLowerCase()] = nama;
-      var opt = document.createElement('option');
-      opt.value = nama;
-      dl.appendChild(opt);
-    }
-  }
-}
-
-function deteksiKategoriOtomatis(namaProduk) {
-  var n = namaProduk.toUpperCase();
-  if (n.indexOf('PLN') !== -1) return 'PLN';
-  if (n.indexOf('DATA') !== -1 || n.indexOf('GB') !== -1 || n.indexOf('MB') !== -1 || n.indexOf('FREEDOM') !== -1 || n.indexOf('FLASH') !== -1 || n.indexOf('KUOTA') !== -1 || n.indexOf('VOUCER') !== -1) return 'DATA';
-  return 'PULSA';
-}
-
-function cariProdukAuto() {
-  var q = document.getElementById('produk').value.trim().toLowerCase();
-  var list = document.getElementById('autoList');
-  produkTerpilih = null;
-
-  if (q.length < 2 || dbProduk.length === 0) {
-    list.style.display = 'none';
+function cariProduk() {
+  var q = document.getElementById('produk').value.toLowerCase().trim();
+  var box = document.getElementById('daftarSaran');
+  box.innerHTML = '';
+  if (!q || dbProduk.length === 0) {
+    box.style.display = 'none';
     return;
   }
 
   var cocok = [];
   for (var i = 0; i < dbProduk.length; i++) {
-    if (dbProduk[i].nama.toLowerCase().indexOf(q) !== -1) {
+    var nama = String(dbProduk[i].nama || '');
+    if (nama.toLowerCase().indexOf(q) !== -1) {
       cocok.push(dbProduk[i]);
       if (cocok.length >= 25) break;
     }
   }
 
   if (cocok.length === 0) {
-    list.style.display = 'none';
+    box.style.display = 'none';
     return;
   }
 
-  list.innerHTML = '';
   for (var j = 0; j < cocok.length; j++) {
     var item = cocok[j];
     var div = document.createElement('div');
     div.className = 'autocomplete-item';
-    div.innerText = item.nama + ' (Modal: ' + formatRp(item.modal) + ' | Cash: ' + formatRp(item.cash) + ')';
+    var b = document.createElement('b');
+    b.innerText = item.nama;
+    var br = document.createElement('br');
+    var sm = document.createElement('small');
+    sm.style.color = '#475569';
+    sm.innerText = 'Modal: ' + formatRp(item.modal) + ' | Cash: ' + formatRp(item.cash) + ' | Kredit: ' + formatRp(item.kredit);
+    div.appendChild(b);
+    div.appendChild(br);
+    div.appendChild(sm);
     div.onclick = (function(p) {
       return function() { pilihProduk(p); };
     })(item);
-    list.appendChild(div);
+    box.appendChild(div);
   }
-  list.style.display = 'block';
+  box.style.display = 'block';
 }
 
 function pilihProduk(p) {
-  produkTerpilih = p;
   document.getElementById('produk').value = p.nama;
-  document.getElementById('autoList').style.display = 'none';
+  document.getElementById('modal').value = p.modal;
+  document.getElementById('daftarSaran').style.display = 'none';
 
-  var kat = deteksiKategoriOtomatis(p.nama);
-  document.getElementById('kategori').value = kat;
+  var namaUp = String(p.nama).toUpperCase();
+  if (namaUp.indexOf('PLN') !== -1) {
+    document.getElementById('kategori').value = 'PLN';
+  } else if (namaUp.indexOf('DATA') !== -1 || namaUp.indexOf('GB') !== -1 || namaUp.indexOf('MB') !== -1 || namaUp.indexOf('FREEDOM') !== -1 || namaUp.indexOf('FLASH') !== -1 || namaUp.indexOf('YELLOW') !== -1) {
+    document.getElementById('kategori').value = 'DATA';
+  } else {
+    document.getElementById('kategori').value = 'PULSA';
+  }
   ubahPlaceholder();
 
-  document.getElementById('modal').value = p.modal;
-  var bulat = Math.ceil(p.modal / 1000) * 1000;
-  document.getElementById('pBulat').innerText = formatRp(bulat);
-  document.getElementById('pCash').innerText = formatRp(p.cash);
-  document.getElementById('pKredit').innerText = formatRp(p.kredit);
+  var bulat = Math.ceil(Number(p.modal) / 1000) * 1000;
+  hargaCashTerpilih = Number(p.cash) || (bulat + 2000);
+  hargaKreditTerpilih = Number(p.kredit) || (bulat + 3000);
 
-  var metode = document.getElementById('metode').value;
-  document.getElementById('jual').value = (metode === 'CASH') ? p.cash : p.kredit;
+  document.getElementById('pBulat').innerText = formatRp(bulat);
+  document.getElementById('pCash').innerText = formatRp(hargaCashTerpilih);
+  document.getElementById('pKredit').innerText = formatRp(hargaKreditTerpilih);
+  terapkanHargaMetode();
 }
 
 function terapkanHargaMetode() {
   var metode = document.getElementById('metode').value;
-  if (produkTerpilih) {
-    document.getElementById('jual').value = (metode === 'CASH') ? produkTerpilih.cash : produkTerpilih.kredit;
+  if (hargaCashTerpilih > 0 || hargaKreditTerpilih > 0) {
+    document.getElementById('jual').value = (metode === 'CASH') ? hargaCashTerpilih : hargaKreditTerpilih;
   } else {
     hitungOtomatis();
   }
@@ -285,7 +286,7 @@ function terapkanHargaMetode() {
 
 document.addEventListener('click', function(e) {
   if (e.target.id !== 'produk') {
-    document.getElementById('autoList').style.display = 'none';
+    document.getElementById('daftarSaran').style.display = 'none';
   }
 });
 
@@ -303,7 +304,6 @@ function ubahPlaceholder() {
 }
 
 function hitungOtomatis() {
-  produkTerpilih = null;
   var kat = document.getElementById('kategori').value;
   var modal = parseFloat(document.getElementById('modal').value) || 0;
   var metode = document.getElementById('metode').value;
@@ -326,28 +326,30 @@ function hitungOtomatis() {
     else kredit = bulat + 5000;
   }
 
+  hargaCashTerpilih = cash;
+  hargaKreditTerpilih = kredit;
   document.getElementById('pBulat').innerText = formatRp(bulat);
   document.getElementById('pCash').innerText = formatRp(cash);
   document.getElementById('pKredit').innerText = formatRp(kredit);
   document.getElementById('jual').value = (metode === 'CASH') ? cash : kredit;
 }
 
-function kirimKeCloud(payload, callback) {
-  setStatus('Menyimpan ke Google Sheets...', 'rgba(234,179,8,0.4)');
-  fetch(API_URL, {
+function kirimKeSheets(payload, callback) {
+  setStatus('Menyimpan ke Google Sheets...', '');
+  fetch(SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   })
   .then(function() {
     setTimeout(function() {
-      muatDataCloud();
+      muatDataSheets();
       if (callback) callback();
     }, 1200);
   })
   .catch(function() {
-    setStatus('Gagal mengirim data ke Google Sheets', 'rgba(220,38,38,0.6)');
+    setStatus('Tersimpan Lokal (Offline)', 'err');
     if (callback) callback();
   });
 }
@@ -365,14 +367,10 @@ function simpanTransaksi() {
     alert('Harap pilih/isi Nama Produk, Harga Dasar, dan Harga Jual!');
     return;
   }
-  if (metode === 'KREDIT' && pembeli.toLowerCase() === 'umum') {
-    alert('Untuk transaksi KREDIT/KASBON, wajib mengisi Nama Pembeli!');
+  if (metode === 'KREDIT' && pembeli === 'Umum') {
+    alert('Untuk transaksi KREDIT/KASBON, wajib isi Nama Pembeli!');
     return;
   }
-
-  var btn = document.getElementById('btnSimpan');
-  btn.disabled = true;
-  btn.innerText = 'Menyimpan...';
 
   var dataBaru = {
     id: String(Date.now()),
@@ -380,52 +378,134 @@ function simpanTransaksi() {
     kategori: kategori,
     produk: produk,
     nomor: nomor,
+    pembeli: pembeli,
     modal: modal,
     jual: jual,
     laba: jual - modal,
-    status: metode,
-    pembeli: pembeli
+    status: metode
   };
 
-  kirimKeCloud({ action: 'ADD', data: dataBaru }, function() {
-    btn.disabled = false;
-    btn.innerText = 'Simpan Transaksi';
-    document.getElementById('produk').value = '';
-    document.getElementById('nomor').value = '';
-    document.getElementById('modal').value = '';
-    document.getElementById('jual').value = '';
-    document.getElementById('pembeli').value = '';
-    produkTerpilih = null;
-  });
+  transaksi.unshift(dataBaru);
+  localStorage.setItem('elvarda_trx_cache', JSON.stringify(transaksi));
+  renderTabel();
+  renderRekapHutang();
+
+  document.getElementById('produk').value = '';
+  document.getElementById('nomor').value = '';
+  document.getElementById('modal').value = '';
+  document.getElementById('jual').value = '';
+  document.getElementById('pembeli').value = '';
+  hargaCashTerpilih = 0;
+  hargaKreditTerpilih = 0;
+
+  kirimKeSheets({ action: 'ADD', data: dataBaru });
 }
 
 function lunasi(id) {
   if (!confirm('Tandai transaksi ini sudah dibayar LUNAS?')) return;
-  kirimKeCloud({ action: 'LUNAS', id: id });
+  for (var i = 0; i < transaksi.length; i++) {
+    if (String(transaksi[i].id) === String(id)) transaksi[i].status = 'CASH';
+  }
+  localStorage.setItem('elvarda_trx_cache', JSON.stringify(transaksi));
+  renderTabel();
+  renderRekapHutang();
+  kirimKeSheets({ action: 'LUNAS', id: String(id) });
 }
 
-function lunasiNama(nama) {
-  if (!confirm('Tandai SEMUA kasbon atas nama "' + nama + '" sudah dibayar LUNAS?')) return;
-  kirimKeCloud({ action: 'LUNAS_NAMA', nama: nama });
+function lunasiSemuaNama(nama) {
+  if (!confirm('Lunasi SEMUA hutang atas nama ' + nama + '?')) return;
+  var target = nama.trim().toLowerCase();
+  for (var i = 0; i < transaksi.length; i++) {
+    if (String(transaksi[i].pembeli).trim().toLowerCase() === target && transaksi[i].status === 'KREDIT') {
+      transaksi[i].status = 'CASH';
+    }
+  }
+  localStorage.setItem('elvarda_trx_cache', JSON.stringify(transaksi));
+  renderTabel();
+  renderRekapHutang();
+  kirimKeSheets({ action: 'LUNAS_NAMA', nama: nama });
 }
 
 function hapus(id) {
-  if (!confirm('Hapus transaksi ini secara permanen dari Google Sheets?')) return;
-  kirimKeCloud({ action: 'DELETE', id: id });
+  if (!confirm('Hapus transaksi ini?')) return;
+  var sisa = [];
+  for (var i = 0; i < transaksi.length; i++) {
+    if (String(transaksi[i].id) !== String(id)) sisa.push(transaksi[i]);
+  }
+  transaksi = sisa;
+  localStorage.setItem('elvarda_trx_cache', JSON.stringify(transaksi));
+  renderTabel();
+  renderRekapHutang();
+  kirimKeSheets({ action: 'DELETE', id: String(id) });
 }
 
 function gantiTab(tab) {
-  if (tab === 'TRX') {
-    document.getElementById('panelTrx').style.display = 'block';
-    document.getElementById('panelRekap').style.display = 'none';
-    document.getElementById('tabBtnTrx').className = 'tab-btn active';
-    document.getElementById('tabBtnRekap').className = 'tab-btn';
-  } else {
-    document.getElementById('panelTrx').style.display = 'none';
-    document.getElementById('panelRekap').style.display = 'block';
-    document.getElementById('tabBtnTrx').className = 'tab-btn';
-    document.getElementById('tabBtnRekap').className = 'tab-btn active';
-    renderRekap();
+  document.getElementById('panelTrx').style.display = (tab === 'TRX') ? 'block' : 'none';
+  document.getElementById('panelHutang').style.display = (tab === 'HUTANG') ? 'block' : 'none';
+  document.getElementById('tabBtnTrx').className = 'tab-btn' + (tab === 'TRX' ? ' active' : '');
+  document.getElementById('tabBtnHutang').className = 'tab-btn' + (tab === 'HUTANG' ? ' active' : '');
+}
+
+function renderRekapHutang() {
+  var tbody = document.getElementById('tabelHutangBody');
+  var datalist = document.getElementById('listPelanggan');
+  tbody.innerHTML = '';
+  datalist.innerHTML = '';
+
+  var mapHutang = {};
+  var namaUnik = {};
+
+  for (var i = 0; i < transaksi.length; i++) {
+    var t = transaksi[i];
+    var namaAsli = String(t.pembeli || 'Umum').trim();
+    if (namaAsli.toLowerCase() !== 'umum') {
+      namaUnik[namaAsli] = true;
+    }
+    if (t.status === 'KREDIT') {
+      var kunci = namaAsli.toLowerCase();
+      if (!mapHutang[kunci]) {
+        mapHutang[kunci] = { nama: namaAsli, jumlah: 0, total: 0 };
+      }
+      mapHutang[kunci].jumlah += 1;
+      mapHutang[kunci].total += Number(t.jual) || 0;
+    }
+  }
+
+  for (var nm in namaUnik) {
+    var opt = document.createElement('option');
+    opt.value = nm;
+    datalist.appendChild(opt);
+  }
+
+  for (var k in mapHutang) {
+    var h = mapHutang[k];
+    var tr = document.createElement('tr');
+
+    var tdNama = document.createElement('td');
+    var bNama = document.createElement('b');
+    bNama.innerText = h.nama;
+    tdNama.appendChild(bNama);
+    tr.appendChild(tdNama);
+
+    var tdJml = document.createElement('td');
+    tdJml.innerText = h.jumlah + 'x';
+    tr.appendChild(tdJml);
+
+    var tdTot = document.createElement('td');
+    tdTot.style.color = '#dc2626';
+    tdTot.style.fontWeight = 'bold';
+    tdTot.innerText = formatRp(h.total);
+    tr.appendChild(tdTot);
+
+    var tdAksi = document.createElement('td');
+    var btn = document.createElement('button');
+    btn.className = 'btn-sm btn-green';
+    btn.innerText = 'Lunasi Semua';
+    btn.onclick = (function(n) { return function() { lunasiSemuaNama(n); }; })(h.nama);
+    tdAksi.appendChild(btn);
+    tr.appendChild(tdAksi);
+
+    tbody.appendChild(tr);
   }
 }
 
@@ -519,86 +599,11 @@ function renderTabel() {
   document.getElementById('totLaba').innerText = formatRp(totLaba);
 }
 
-function renderRekap() {
-  var q = document.getElementById('cariRekap').value.toLowerCase();
-  var tbody = document.getElementById('tabelRekapBody');
-  tbody.innerHTML = '';
-
-  var kelompok = {};
-  for (var i = 0; i < transaksi.length; i++) {
-    var t = transaksi[i];
-    if (t.status === 'KREDIT') {
-      var namaAsli = (t.pembeli || 'Tanpa Nama').trim();
-      var kunci = namaAsli.toLowerCase();
-      if (!kelompok[kunci]) {
-        kelompok[kunci] = { nama: namaAsli, jumlah: 0, total: 0, items: [] };
-      }
-      kelompok[kunci].jumlah += 1;
-      kelompok[kunci].total += Number(t.jual) || 0;
-      kelompok[kunci].items.push(t.produk + ' (' + formatRp(t.jual) + ')');
-    }
-  }
-
-  var adaData = false;
-  for (var k in kelompok) {
-    if (kelompok.hasOwnProperty(k)) {
-      var g = kelompok[k];
-      if (g.nama.toLowerCase().indexOf(q) !== -1) {
-        adaData = true;
-        var tr = document.createElement('tr');
-
-        var tdNama = document.createElement('td');
-        var bNama = document.createElement('b');
-        bNama.innerText = g.nama;
-        tdNama.appendChild(bNama);
-        tr.appendChild(tdNama);
-
-        var tdJml = document.createElement('td');
-        tdJml.innerText = g.jumlah + 'x';
-        tr.appendChild(tdJml);
-
-        var tdItem = document.createElement('td');
-        tdItem.innerText = g.items.join(', ');
-        tr.appendChild(tdItem);
-
-        var tdTot = document.createElement('td');
-        tdTot.style.color = '#dc2626';
-        tdTot.style.fontWeight = 'bold';
-        tdTot.innerText = formatRp(g.total);
-        tr.appendChild(tdTot);
-
-        var tdAksi = document.createElement('td');
-        var btnAll = document.createElement('button');
-        btnAll.className = 'btn-sm btn-green';
-        btnAll.innerText = 'Lunasi Semua';
-        btnAll.onclick = (function(n) { return function() { lunasiNama(n); }; })(g.nama);
-        tdAksi.appendChild(btnAll);
-        tr.appendChild(tdAksi);
-
-        tbody.appendChild(tr);
-      }
-    }
-  }
-
-  if (!adaData) {
-    var trKosong = document.createElement('tr');
-    var tdKosong = document.createElement('td');
-    tdKosong.colSpan = 5;
-    tdKosong.style.textAlign = 'center';
-    tdKosong.style.color = '#666';
-    tdKosong.innerText = 'Tidak ada data kasbon yang belum lunas.';
-    trKosong.appendChild(tdKosong);
-    tbody.appendChild(trKosong);
-  }
-}
-
 function exportCSV() {
-  var csv = 'ID,Waktu,Kategori,Produk,Nomor Tujuan,Pembeli,Modal,Harga Jual,Laba,Status
-';
+  var csv = 'Waktu,Kategori,Produk,Nomor Tujuan,Pembeli,Modal,Harga Jual,Laba,Status\n';
   for (var i = 0; i < transaksi.length; i++) {
     var t = transaksi[i];
-    csv += '"' + t.id + '","' + t.waktu + '","' + (t.kategori || 'PULSA') + '","' + t.produk + '","' + t.nomor + '","' + t.pembeli + '",' + t.modal + ',' + t.jual + ',' + t.laba + ',"' + t.status + '"
-';
+    csv += '"' + t.waktu + '","' + (t.kategori || 'PULSA') + '","' + t.produk + '","' + t.nomor + '","' + t.pembeli + '",' + t.modal + ',' + t.jual + ',' + t.laba + ',"' + t.status + '"\n';
   }
   var blob = new Blob([csv], { type: 'text/csv' });
   var a = document.createElement('a');
@@ -607,7 +612,9 @@ function exportCSV() {
   a.click();
 }
 
-muatDataCloud();
+renderTabel();
+renderRekapHutang();
+muatDataSheets();
 </script>
 </body>
 </html>

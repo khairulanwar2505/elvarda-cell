@@ -104,7 +104,7 @@
     <input type="number" id="jual" placeholder="Otomatis terisi...">
 
     <label>Nama Pembeli (Wajib diisi jika Kredit)</label>
-    <input type="text" id="pembeli" list="listPelanggan" placeholder="Umum / Ketik nama pelanggan...">
+        <input type="text" id="pembeli" list="listPelanggan" placeholder="Umum / Ketik nama pelanggan..." onchange="isiNomorPelanggan()">
     <datalist id="listPelanggan"></datalist>
 
     <button id="btnSimpan" onclick="simpanTransaksi()">Simpan Transaksi</button>
@@ -516,6 +516,12 @@ function renderRekapHutang() {
     btn.innerText = 'Lunasi Semua';
     btn.onclick = (function(n) { return function() { lunasiSemuaNama(n); }; })(h.nama);
     tdAksi.appendChild(btn);
+      var btnTagih = document.createElement('button');
+      btnTagih.className = 'btn-sm';
+      btnTagih.style.background = '#0ea5e9';
+      btnTagih.innerText = 'Tagih WA';
+      btnTagih.onclick = (function(nm, tot) { return function() { kirimTagihanWA(nm, tot); }; })(h.nama, h.total);
+      tdAksi.appendChild(btnTagih);
     tr.appendChild(tdAksi);
 
     tbody.appendChild(tr);
@@ -601,6 +607,12 @@ function renderTabel() {
       btnH.innerText = 'Hapus';
       btnH.onclick = (function(id) { return function() { hapus(id); }; })(t.id);
       tdAksi.appendChild(btnH);
+      var btnWA = document.createElement('button');
+      btnWA.className = 'btn-sm btn-green';
+      btnWA.innerText = 'WA';
+      btnWA.onclick = (function(item) { return function() { kirimStrukWA(item); }; })(t);
+      tdAksi.appendChild(btnWA);
+
       tr.appendChild(tdAksi);
 
       tbody.appendChild(tr);
@@ -666,6 +678,60 @@ function pulihkanDataLama() {
       }
     });
   }
+}
+function isiNomorPelanggan() {
+  var namaDipilih = document.getElementById('pembeli').value.trim().toLowerCase();
+  var katDipilih = document.getElementById('kategori').value;
+  if (!namaDipilih || namaDipilih === 'umum') return;
+
+  for (var i = 0; i < transaksi.length; i++) {
+    var t = transaksi[i];
+    if (String(t.pembeli || '').trim().toLowerCase() === namaDipilih && t.nomor) {
+      var isPln = (t.kategori === 'PLN');
+      if ((katDipilih === 'PLN' && isPln) || (katDipilih !== 'PLN' && !isPln)) {
+        document.getElementById('nomor').value = t.nomor;
+        break;
+      }
+    }
+  }
+}
+
+function kirimStrukWA(t) {
+  var pesan = '*STRUK TRANSAKSI - ELVARDA CELL*\n' +
+    '--------------------------------\n' +
+    'Waktu   : ' + t.waktu + '\n' +
+    'Produk  : ' + t.produk + '\n' +
+    'Tujuan  : ' + (t.nomor || '-') + '\n' +
+    'Pembeli : ' + t.pembeli + '\n' +
+    'Total   : ' + formatRp(t.jual) + '\n' +
+    'Status  : *' + (t.status === 'CASH' ? 'LUNAS' : 'BELUM LUNAS (KASBON)') + '*\n' +
+    '--------------------------------\n' +
+    'Terima kasih telah berbelanja di ELVARDA CELL!';
+
+  var noTujuan = '';
+  var bersih = String(t.nomor || '').replace(/[^0-9]/g, '');
+  if (t.kategori !== 'PLN' && bersih.indexOf('08') === 0) {
+    noTujuan = '62' + bersih.substring(1);
+  }
+  window.open('https://wa.me/' + noTujuan + '?text=' + encodeURIComponent(pesan), '_blank');
+}
+
+function kirimTagihanWA(nama, total) {
+  var rincian = '';
+  for (var i = 0; i < transaksi.length; i++) {
+    var t = transaksi[i];
+    if (t.status === 'KREDIT' && String(t.pembeli || '').trim().toLowerCase() === nama.toLowerCase()) {
+      rincian += '- ' + t.waktu + ' | ' + t.produk + ' (' + formatRp(t.jual) + ')\n';
+    }
+  }
+  var pesan = '*REKAP TAGIHAN - ELVARDA CELL*\n' +
+    'Halo Kak *' + nama + '*, berikut rincian transaksi yang belum terbayar:\n\n' +
+    rincian +
+    '--------------------------------\n' +
+    '*TOTAL TAGIHAN: ' + formatRp(total) + '*\n' +
+    '--------------------------------\n' +
+    'Terima kasih atas kepercayaannya di ELVARDA CELL.';
+  window.open('https://wa.me/' + encodeURIComponent(pesan), '_blank');
 }
 </script>
 </body>

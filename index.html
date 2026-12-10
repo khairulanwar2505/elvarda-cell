@@ -807,8 +807,9 @@ function scanStrukWijayaPay(input) {
     img.onload = function() {
       var canvas = document.createElement('canvas');
       var ctx = canvas.getContext('2d');
-      canvas.width = img.width * 2;
-      canvas.height = img.height * 2;
+      var skala = Math.min(1.5, 1100 / Math.max(img.width, 1));
+      canvas.width = Math.round(img.width * skala);
+      canvas.height = Math.round(img.height * skala);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -828,13 +829,17 @@ function scanStrukWijayaPay(input) {
 
         var hasilNama = '';
         for (var i = 0; i < baris.length; i++) {
-          if (/\bNama\b/i.test(baris[i]) && !/Pemesanan/i.test(baris[i])) {
-            var bersihNama = baris[i].replace(/.*Nama[\s\.\:\-\_]*/i, '').trim();
-            if (bersihNama.length >= 2) {
+          if (/Nama/i.test(baris[i]) && !/Pemesanan/i.test(baris[i])) {
+            var bersihNama = baris[i].replace(/.*Nama/i, '').replace(/^[\s\.\:\-\_,]+/, '').trim();
+            if (bersihNama.length >= 2 && !/STROOM|TOKEN/i.test(bersihNama)) {
               hasilNama = bersihNama;
               break;
             }
           }
+        }
+        if (!hasilNama) {
+          var mNamaBlok = teks.match(/Nama[\s\.\:\-\_,]+([A-Z][A-Z\s\.]{1,30})(?=\n|\r|-|STROOM)/i);
+          if (mNamaBlok) hasilNama = mNamaBlok[1].replace(/^[\.\s]+/, '').trim();
         }
         if (hasilNama) document.getElementById('plnNama').value = hasilNama;
 

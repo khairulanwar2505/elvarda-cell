@@ -794,7 +794,7 @@ function scanStrukWijayaPay(input) {
   if (!input.files || !input.files[0]) return;
   var st = document.getElementById('statusScanPLN');
   st.style.display = 'block';
-  st.innerText = 'Sedang membaca screenshot struk WijayaPay...';
+  st.innerText = 'Sedang membaca gambar struk WijayaPay...';
 
   if (typeof Tesseract === 'undefined') {
     st.innerText = 'Mesin pembaca sedang dimuat, coba pilih gambar sekali lagi.';
@@ -807,13 +807,11 @@ function scanStrukWijayaPay(input) {
     img.onload = function() {
       var canvas = document.createElement('canvas');
       var ctx = canvas.getContext('2d');
-      var cropY = Math.floor(img.height * 0.22);
-      var cropH = Math.floor(img.height * 0.60);
       canvas.width = img.width * 2;
-      canvas.height = cropH * 2;
+      canvas.height = img.height * 2;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, cropY, img.width, cropH, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
       Tesseract.recognize(canvas, 'eng').then(function(res) {
         var teks = res.data.text || '';
@@ -823,20 +821,22 @@ function scanStrukWijayaPay(input) {
         if (mToken) document.getElementById('plnToken').value = mToken[0].replace(/\s+/g, '-');
 
         var mPel = teks.match(/(?:Pelanggan|Meter)[^\d]*(\d{10,13})/i);
-        if (mPel && !document.getElementById('nomor').value) document.getElementById('nomor').value = mPel[1];
+        if (mPel) document.getElementById('nomor').value = mPel[1];
 
         var mDaya = teks.match(/([A-Z0-9]+\s*\/\s*\d+\s*VA)/i);
-        if (mDaya) document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '');
+        if (mDaya) document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '').replace(/^RIM/, 'R1M');
 
+        var hasilNama = '';
         for (var i = 0; i < baris.length; i++) {
-          if (/Nama/i.test(baris[i])) {
-            var bersihNama = baris[i].replace(/.*Nama[\s\.\:\-]*/i, '').trim();
-            if (bersihNama.length > 2) {
-              document.getElementById('plnNama').value = bersihNama;
+          if (/\bNama\b/i.test(baris[i]) && !/Pemesanan/i.test(baris[i])) {
+            var bersihNama = baris[i].replace(/.*Nama[\s\.\:\-\_]*/i, '').trim();
+            if (bersihNama.length >= 2) {
+              hasilNama = bersihNama;
               break;
             }
           }
         }
+        if (hasilNama) document.getElementById('plnNama').value = hasilNama;
 
         var hasilKwh = '';
         for (var j = 0; j < baris.length; j++) {
@@ -856,9 +856,7 @@ function scanStrukWijayaPay(input) {
         }
         if (hasilKwh) document.getElementById('plnKwh').value = hasilKwh;
 
-        st.innerText = hasilKwh
-          ? 'Selesai dibaca! Semua data struk berhasil terisi otomatis.'
-          : 'Selesai dibaca (kWh belum terdeteksi otomatis, silakan ketik manual).';
+        st.innerText = 'Selesai dibaca! Silakan periksa kembali hasil isian di bawah.';
         input.value = '';
       }).catch(function() {
         st.innerText = 'Gagal membaca gambar, silakan ketik manual.';

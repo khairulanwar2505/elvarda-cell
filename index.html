@@ -850,7 +850,8 @@ function scanStrukWijayaPay(input) {
       }
     }
 
-    st.innerText = 'Selesai dibaca! Silakan periksa kembali hasil isian di bawah ini.';
+        var barisDebug = baris.filter(function(b) { return /Jml|KWH|KVVH|45/i.test(b); }).join(' // ');
+    st.innerText = 'Selesai dibaca! [' + (barisDebug || teks.substring(0, 120).replace(/\n/g, ' ')) + ']';
     input.value = '';
   }).catch(function() {
     st.innerText = 'Gagal membaca gambar, silakan ketik manual pada kotak di bawah.';

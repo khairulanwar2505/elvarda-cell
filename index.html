@@ -824,8 +824,15 @@ function scanStrukWijayaPay(input) {
         var mPel = teks.match(/(?:Pelanggan|Meter)[^\d]*(\d{10,13})/i);
         if (mPel) document.getElementById('nomor').value = mPel[1];
 
-        var mDaya = teks.match(/([A-Z0-9]+\s*\/\s*\d+\s*VA)/i);
-        if (mDaya) document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '').replace(/^RIM/, 'R1M');
+        var hasilDaya = '';
+        var mDaya = teks.match(/([A-Z0-9]{1,5}\s*\/\s*[0-9OIl]{3,5}\s*VA)/i);
+        if (mDaya) {
+          var bagian = mDaya[1].replace(/\s+/g, '').toUpperCase().split('/');
+          var gol = bagian[0].replace(/^RIM/, 'R1M').replace(/^RI/, 'R1').replace(/^BI/, 'B1');
+          var watt = bagian[1].replace(/O/g, '0').replace(/[IL]/g, '1');
+          hasilDaya = gol + '/' + watt;
+        }
+        if (hasilDaya) document.getElementById('plnDaya').value = hasilDaya;
 
         var hasilNama = '';
         for (var i = 0; i < baris.length; i++) {
@@ -843,7 +850,7 @@ function scanStrukWijayaPay(input) {
         }
         if (hasilNama) document.getElementById('plnNama').value = hasilNama;
 
-                var hasilKwh = '';
+        var hasilKwh = '';
         for (var j = 0; j < baris.length; j++) {
           if (/Jml|KWH|KVVH|KVV/i.test(baris[j])) {
             var gabung = baris[j] + ' ' + (baris[j + 1] || '');
@@ -855,7 +862,7 @@ function scanStrukWijayaPay(input) {
           }
         }
         if (!hasilKwh) {
-          var m2 = teks.match(/\.{3,}\s*(\d{1,3})[\.,](\d{1,2})(?!\d)/);
+          var m2 = teks.match(/\.{2,}\s*(\d{1,3})[\.,](\d{1,2})(?!\d)/);
           if (m2) hasilKwh = m2[1] + '.' + m2[2];
         }
         if (hasilKwh) document.getElementById('plnKwh').value = hasilKwh;

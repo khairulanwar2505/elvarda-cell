@@ -820,7 +820,11 @@ function scanStrukWijayaPay(input) {
       document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '');
     }
 
-    var mKwh = teks.match(/KWH[^\d]*(\d+[.,]\d+)/i);
+        var mKwh = teks.match(/KWH[\s\S]{0,40}?(\d{1,4}[.,]\d{1,2})/i);
+    if (!mKwh) {
+      var barisKwh = baris.find(function(b) { return /KWH/i.test(b); });
+      if (barisKwh) mKwh = barisKwh.match(/(\d{1,4}[.,]\d{1,2})/);
+    }
     if (mKwh) {
       document.getElementById('plnKwh').value = mKwh[1];
     }

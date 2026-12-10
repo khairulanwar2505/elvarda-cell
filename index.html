@@ -777,7 +777,8 @@ function kirimTagihanWA(nama, total) {
 }
 (function() {
   var sc = document.createElement('script');
-  sc.src = 'https://jsdelivr.net';
+    var cdn1 = 'https://' + 'cdn.jsdelivr.net' + '/npm/tesseract.js@5';
+  sc.src = cdn1 + '/dist/tesseract.min.js';
   document.head.appendChild(sc);
 
   var katEl = document.getElementById('kategori');

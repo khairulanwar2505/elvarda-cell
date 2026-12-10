@@ -85,6 +85,36 @@
 
     <label id="labelNomor">Nomor HP Tujuan</label>
     <input type="text" id="nomor" placeholder="08xx...">
+    <div id="boxDetailPLN" style="display:none; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-weight:bold; font-size:13px; color:#0f172a;">Detail Struk Token PLN</span>
+        <label style="background:#0284c7; color:white; padding:6px 10px; border-radius:6px; font-size:12px; cursor:pointer; margin:0;">
+          Scan Struk WijayaPay
+          <input type="file" id="fotoStrukPLN" accept="image/*" style="display:none;" onchange="scanStrukWijayaPay(this)">
+        </label>
+      </div>
+      <div id="statusScanPLN" style="font-size:12px; color:#0369a1; margin-bottom:8px; display:none;"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div>
+          <label style="font-size:12px;">Nama Pelanggan PLN</label>
+          <input type="text" id="plnNama" placeholder="Contoh: SITI NUR ASIAH">
+        </div>
+        <div>
+          <label style="font-size:12px;">Tarif / Daya</label>
+          <input type="text" id="plnDaya" placeholder="Contoh: R1/450VA">
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 2fr; gap:8px;">
+        <div>
+          <label style="font-size:12px;">Jml. kWh</label>
+          <input type="text" id="plnKwh" placeholder="Contoh: 45.1">
+        </div>
+        <div>
+          <label style="font-size:12px;">STROOM / TOKEN (20 Digit)</label>
+          <input type="text" id="plnToken" placeholder="0910-1270-8846-6470-0123" style="font-weight:bold; letter-spacing:0.5px;">
+        </div>
+      </div>
+    </div>
 
     <label>Harga Dasar Agen (Rp)</label>
     <input type="number" id="modal" placeholder="Otomatis terisi atau ketik..." oninput="hitungOtomatis()">
@@ -371,6 +401,18 @@ function simpanTransaksi() {
   var kategori = document.getElementById('kategori').value;
   var produk = document.getElementById('produk').value.trim();
   var nomor = document.getElementById('nomor').value.trim();
+  if (kategori === 'PLN') {
+    var pNama = document.getElementById('plnNama').value.trim();
+    var pDaya = document.getElementById('plnDaya').value.trim();
+    var pKwh = document.getElementById('plnKwh').value.trim();
+    var pToken = document.getElementById('plnToken').value.trim();
+    var infoExtra = [];
+    if (pToken) infoExtra.push('Token: ' + pToken);
+    if (pNama) infoExtra.push('Nama: ' + pNama);
+    if (pDaya) infoExtra.push('Daya: ' + pDaya);
+    if (pKwh) infoExtra.push('kWh: ' + pKwh);
+    if (infoExtra.length > 0) nomor = nomor + ' | ' + infoExtra.join(' | ');
+  }
   var modal = parseFloat(document.getElementById('modal').value) || 0;
   var jual = parseFloat(document.getElementById('jual').value) || 0;
   var metode = document.getElementById('metode').value;
@@ -732,6 +774,71 @@ function kirimTagihanWA(nama, total) {
     '--------------------------------\n' +
     'Terima kasih atas kepercayaannya di ELVARDA CELL.';
   window.open('https://wa.me/' + encodeURIComponent(pesan), '_blank');
+}
+(function() {
+  var sc = document.createElement('script');
+  sc.src = 'https://jsdelivr.net';
+  document.head.appendChild(sc);
+
+  var katEl = document.getElementById('kategori');
+  if (katEl) {
+    katEl.addEventListener('change', function() {
+      var box = document.getElementById('boxDetailPLN');
+      if (box) box.style.display = (this.value === 'PLN') ? 'block' : 'none';
+    });
+  }
+})();
+
+function scanStrukWijayaPay(input) {
+  if (!input.files || !input.files[0]) return;
+  var st = document.getElementById('statusScanPLN');
+  st.style.display = 'block';
+  st.innerText = 'Sedang membaca screenshot struk WijayaPay (tunggu 3-5 detik)...';
+
+  if (typeof Tesseract === 'undefined') {
+    st.innerText = 'Mesin pembaca gambar sedang dimuat, silakan coba pilih foto sekali lagi.';
+    return;
+  }
+
+  Tesseract.recognize(input.files[0], 'eng').then(function(res) {
+    var teks = res.data.text || '';
+    var baris = teks.split('\n');
+
+    var mToken = teks.match(/\d{4}[\s\-]+\d{4}[\s\-]+\d{4}[\s\-]+\d{4}[\s\-]+\d{4}/);
+    if (mToken) {
+      document.getElementById('plnToken').value = mToken[0].replace(/\s+/g, '-');
+    }
+
+    var mPel = teks.match(/(?:Pelanggan|Meter)[^\d]*(\d{10,13})/i);
+    if (mPel && !document.getElementById('nomor').value) {
+      document.getElementById('nomor').value = mPel[1];
+    }
+
+    var mDaya = teks.match(/([A-Z0-9]+\s*\/\s*\d+\s*VA)/i);
+    if (mDaya) {
+      document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '');
+    }
+
+    var mKwh = teks.match(/KWH[^\d]*(\d+[.,]\d+)/i);
+    if (mKwh) {
+      document.getElementById('plnKwh').value = mKwh[1];
+    }
+
+    for (var i = 0; i < baris.length; i++) {
+      if (/Nama/i.test(baris[i])) {
+        var bersihNama = baris[i].replace(/.*Nama[\s\.\:\-]*/i, '').trim();
+        if (bersihNama.length > 2) {
+          document.getElementById('plnNama').value = bersihNama;
+          break;
+        }
+      }
+    }
+
+    st.innerText = 'Selesai dibaca! Silakan periksa kembali hasil isian di bawah ini.';
+    input.value = '';
+  }).catch(function() {
+    st.innerText = 'Gagal membaca gambar, silakan ketik manual pada kotak di bawah.';
+  });
 }
 </script>
 </body>

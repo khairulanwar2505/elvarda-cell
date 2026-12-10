@@ -820,21 +820,24 @@ function scanStrukWijayaPay(input) {
       document.getElementById('plnDaya').value = mDaya[1].replace(/\s+/g, '');
     }
 
-            var mKwh = teks.match(/(?:Jml|KWH|KVVH)[^\n]{0,80}?(\d{1,4}[.,]\d{1,2})(?!\d)/i);
-    if (!mKwh) {
-      var semuaDesimal = teks.match(/(?:^|\s|\.)(\d{1,3}[.,]\d{1,2})(?:\s|$)/g);
-      if (semuaDesimal) {
-        for (var k = 0; k < semuaDesimal.length; k++) {
-          var calon = semuaDesimal[k].replace(/[^0-9.,]/g, '');
-          if (!/^\d{2}\.\d{2}$/.test(calon)) {
-            mKwh = [null, calon];
-            break;
-          }
+          var mKwh = null;
+    for (var j = 0; j < baris.length; j++) {
+      if (/Jml|KWH|KVVH/i.test(baris[j])) {
+        var ketemu = baris[j].match(/(\d{1,3}[.,]\d{1,2})\s*$/);
+        if (ketemu) {
+          mKwh = ketemu[1];
+          break;
         }
       }
     }
+    if (!mKwh) {
+      var cocokAkhir = teks.match(/[\.\s](\d{1,3}[.,]\d{1,2})\s*\n/);
+      if (cocokAkhir && !/^\d{2}\.\d{2}$/.test(cocokAkhir[1])) {
+        mKwh = cocokAkhir[1];
+      }
+    }
     if (mKwh) {
-      document.getElementById('plnKwh').value = mKwh[1];
+      document.getElementById('plnKwh').value = mKwh;
     }
 
     for (var i = 0; i < baris.length; i++) {

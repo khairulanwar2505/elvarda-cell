@@ -739,11 +739,28 @@ function isiNomorPelanggan() {
 }
 
 function kirimStrukWA(t) {
+  var detailTujuan = 'Tujuan  : ' + (t.nomor || '-');
+  if (String(t.nomor || '').indexOf(' | ') !== -1) {
+    var bagian = String(t.nomor).split(' | ');
+    detailTujuan = 'ID Meter: ' + bagian[0];
+    for (var i = 1; i < bagian.length; i++) {
+      if (bagian[i].indexOf('Token: ') === 0) {
+        detailTujuan += '\nToken   : *' + bagian[i].replace('Token: ', '') + '*';
+      } else if (bagian[i].indexOf('Nama: ') === 0) {
+        detailTujuan += '\nNama    : ' + bagian[i].replace('Nama: ', '');
+      } else if (bagian[i].indexOf('Daya: ') === 0) {
+        detailTujuan += '\nDaya    : ' + bagian[i].replace('Daya: ', '');
+      } else if (bagian[i].indexOf('kWh: ') === 0) {
+        detailTujuan += '\nJml kWh : ' + bagian[i].replace('kWh: ', '');
+      }
+    }
+  }
+
   var pesan = '*STRUK TRANSAKSI - ELVARDA CELL*\n' +
     '--------------------------------\n' +
     'Waktu   : ' + t.waktu + '\n' +
     'Produk  : ' + t.produk + '\n' +
-    'Tujuan  : ' + (t.nomor || '-') + '\n' +
+    detailTujuan + '\n' +
     'Pembeli : ' + t.pembeli + '\n' +
     'Total   : ' + formatRp(t.jual) + '\n' +
     'Status  : *' + (t.status === 'CASH' ? 'LUNAS' : 'BELUM LUNAS (KASBON)') + '*\n' +
@@ -835,7 +852,7 @@ function scanStrukWijayaPay(input) {
                 for (var i = 0; i < baris.length; i++) {
           if (/\bNama\b/i.test(baris[i]) && !/Pemesanan/i.test(baris[i])) {
             var kananNama = baris[i].split(/Nama/i)[1] || '';
-            var bersihNama = kananNama.replace(/^[\s\.\:\-\_,]+/, '').trim();
+                        var bersihNama = kananNama.replace(/^[\s\.\:\-\_,a-z]+/, '').trim();
             if (bersihNama.length >= 2) {
               document.getElementById('plnNama').value = bersihNama;
               break;

@@ -806,11 +806,12 @@ function scanStrukWijayaPay(input) {
     img.onload = function() {
       var canvas = document.createElement('canvas');
       var ctx = canvas.getContext('2d');
-      var skala = Math.min(1.5, 1100 / Math.max(img.width, 1));
+            var skala = Math.min(2.2, 1600 / Math.max(img.width, 1));
       canvas.width = Math.round(img.width * skala);
       canvas.height = Math.round(img.height * skala);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = 'contrast(145%)';
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
       Tesseract.recognize(canvas, 'eng').then(function(res) {

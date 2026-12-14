@@ -55,9 +55,18 @@
     padding: 8px !important;
     overflow-x: auto !important;
   }
-  .container, .header, .card, .stats, .stat-card {
+  div[style*="grid"], .main-grid, .grid {
+    display: block !important;
+    width: 100% !important;
+  }
+  .container, .header, .stats, .stat-card {
     width: 100% !important;
     max-width: 100% !important;
+  }
+  .card {
+    width: 100% !important;
+    max-width: calc(100vw - 16px) !important;
+    min-width: 0 !important;
   }
   input, select, button, textarea {
     width: 100% !important;
@@ -75,11 +84,6 @@
     font-size: 13px !important;
     padding: 10px 6px !important;
   }
-  .table-wrap, div[style*="overflow-x"] {
-    width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
   #boxDetailPLN > div:first-child label {
     width: 100% !important;
     text-align: center !important;
@@ -88,16 +92,6 @@
   #boxDetailPLN > div[style*="grid-template-columns"] {
     grid-template-columns: 1fr !important;
   }
-}
-  div[style*="grid"], .main-grid, .grid {
-    display: block !important;
-    width: 100% !important;
-  }
-  .card {
-    width: 100% !important;
-    max-width: calc(100vw - 16px) !important;
-    min-width: 0 !important;
-    }
   table, thead, tbody, th, td, tr {
     display: block !important;
     width: 100% !important;
@@ -128,12 +122,16 @@
     padding-top: 8px !important;
     gap: 6px !important;
   }
-  tbody td:nth-child(1)::before { content: "Waktu"; font-weight: 600; color: #64748b; text-align: left; }
-  tbody td:nth-child(2)::before { content: "Produk"; font-weight: 600; color: #64748b; text-align: left; }
-  tbody td:nth-child(3)::before { content: "Pembeli"; font-weight: 600; color: #64748b; text-align: left; }
-  tbody td:nth-child(4)::before { content: "Jual"; font-weight: 600; color: #64748b; text-align: left; }
-  tbody td:nth-child(5)::before { content: "Laba"; font-weight: 600; color: #64748b; text-align: left; }
-  tbody td:nth-child(6)::before { content: "Status"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(1)::before, table:first-of-type tbody td:nth-child(1)::before { content: "Waktu"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(2)::before, table:first-of-type tbody td:nth-child(2)::before { content: "Produk"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(3)::before, table:first-of-type tbody td:nth-child(3)::before { content: "Pembeli"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(4)::before, table:first-of-type tbody td:nth-child(4)::before { content: "Jual"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(5)::before, table:first-of-type tbody td:nth-child(5)::before { content: "Laba"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabRiwayat tbody td:nth-child(6)::before, table:first-of-type tbody td:nth-child(6)::before { content: "Status"; font-weight: 600; color: #64748b; text-align: left; }
+
+  #tabHutang tbody td:nth-child(1)::before, table:last-of-type tbody td:nth-child(1)::before { content: "Nama Pelanggan"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabHutang tbody td:nth-child(2)::before, table:last-of-type tbody td:nth-child(2)::before { content: "Rincian"; font-weight: 600; color: #64748b; text-align: left; }
+  #tabHutang tbody td:nth-child(3)::before, table:last-of-type tbody td:nth-child(3)::before { content: "Total Hutang"; font-weight: 600; color: #64748b; text-align: left; }
 }
 </style>
 </head>

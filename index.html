@@ -97,7 +97,44 @@
     width: 100% !important;
     max-width: calc(100vw - 16px) !important;
     min-width: 0 !important;
+    }
+  table, thead, tbody, th, td, tr {
+    display: block !important;
+    width: 100% !important;
   }
+  thead {
+    display: none !important;
+  }
+  tbody tr {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  tbody td {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    text-align: right !important;
+    padding: 4px 0 !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    font-size: 13px !important;
+    gap: 10px !important;
+  }
+  tbody td:last-child {
+    border-bottom: none !important;
+    justify-content: flex-end !important;
+    padding-top: 8px !important;
+    gap: 6px !important;
+  }
+  tbody td:nth-child(1)::before { content: "Waktu"; font-weight: 600; color: #64748b; text-align: left; }
+  tbody td:nth-child(2)::before { content: "Produk"; font-weight: 600; color: #64748b; text-align: left; }
+  tbody td:nth-child(3)::before { content: "Pembeli"; font-weight: 600; color: #64748b; text-align: left; }
+  tbody td:nth-child(4)::before { content: "Jual"; font-weight: 600; color: #64748b; text-align: left; }
+  tbody td:nth-child(5)::before { content: "Laba"; font-weight: 600; color: #64748b; text-align: left; }
+  tbody td:nth-child(6)::before { content: "Status"; font-weight: 600; color: #64748b; text-align: left; }
+}
 </style>
 </head>
 <body>

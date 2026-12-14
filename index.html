@@ -932,6 +932,16 @@ function scanStrukWijayaPay(input) {
   };
   reader.readAsDataURL(input.files[0]);
 }
+(function() {
+  var tabels = document.querySelectorAll('table');
+  for (var i = 0; i < tabels.length; i++) {
+    var wrap = document.createElement('div');
+    wrap.style.width = '100%';
+    wrap.style.overflowX = 'auto';
+    tabels[i].parentNode.insertBefore(wrap, tabels[i]);
+    wrap.appendChild(tabels[i]);
+  }
+})();
 </script>
 </body>
 </html>

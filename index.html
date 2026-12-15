@@ -122,16 +122,16 @@
     padding-top: 8px !important;
     gap: 6px !important;
   }
-    #tabHutang tbody td:nth-child(1)::before, table:last-of-type tbody td:nth-child(1)::before { content: "Nama Pelanggan"; font-weight: 600; color: #64748b; text-align: left; }
-  #tabHutang tbody td:nth-child(2)::before, table:last-of-type tbody td:nth-child(2)::before { content: "Rincian"; font-weight: 600; color: #64748b; text-align: left; }
-  #tabHutang tbody td:nth-child(3)::before, table:last-of-type tbody td:nth-child(3)::before { content: "Total Hutang"; font-weight: 600; color: #64748b; text-align: left; }
-
-  #tabRiwayat tbody td:nth-child(1)::before, table:first-of-type tbody td:nth-child(1)::before { content: "Waktu"; font-weight: 600; color: #64748b; text-align: left; }
+      #tabRiwayat tbody td:nth-child(1)::before, table:first-of-type tbody td:nth-child(1)::before { content: "Waktu"; font-weight: 600; color: #64748b; text-align: left; }
   #tabRiwayat tbody td:nth-child(2)::before, table:first-of-type tbody td:nth-child(2)::before { content: "Produk"; font-weight: 600; color: #64748b; text-align: left; }
   #tabRiwayat tbody td:nth-child(3)::before, table:first-of-type tbody td:nth-child(3)::before { content: "Pembeli"; font-weight: 600; color: #64748b; text-align: left; }
   #tabRiwayat tbody td:nth-child(4)::before, table:first-of-type tbody td:nth-child(4)::before { content: "Jual"; font-weight: 600; color: #64748b; text-align: left; }
   #tabRiwayat tbody td:nth-child(5)::before, table:first-of-type tbody td:nth-child(5)::before { content: "Laba"; font-weight: 600; color: #64748b; text-align: left; }
   #tabRiwayat tbody td:nth-child(6)::before, table:first-of-type tbody td:nth-child(6)::before { content: "Status"; font-weight: 600; color: #64748b; text-align: left; }
+
+  #panelHutang tbody td:nth-child(1)::before { content: "Nama Pelanggan"; font-weight: 600; color: #64748b; text-align: left; }
+  #panelHutang tbody td:nth-child(2)::before { content: "Rincian Kasbon"; font-weight: 600; color: #64748b; text-align: left; }
+  #panelHutang tbody td:nth-child(3)::before { content: "Total Hutang"; font-weight: 600; color: #64748b; text-align: left; }
 }
 </style>
 </head>
@@ -607,10 +607,11 @@ function renderRekapHutang() {
     if (t.status === 'KREDIT') {
       var kunci = namaAsli.toLowerCase();
       if (!mapHutang[kunci]) {
-        mapHutang[kunci] = { nama: namaAsli, jumlah: 0, total: 0 };
+        mapHutang[kunci] = { nama: namaAsli, jumlah: 0, total: 0, detail: [] };
       }
       mapHutang[kunci].jumlah += 1;
       mapHutang[kunci].total += Number(t.jual) || 0;
+mapHutang[kunci].detail.push('• ' + t.waktu + ' — ' + t.produk + ' (' + formatRp(t.jual) + ')');
     }
   }
 
@@ -631,7 +632,8 @@ function renderRekapHutang() {
     tr.appendChild(tdNama);
 
     var tdJml = document.createElement('td');
-    tdJml.innerText = h.jumlah + 'x';
+        tdJml.innerHTML = '<b>' + h.jumlah + 'x</b><div style="font-size:11.5px; color:#475569; margin-top:4px; line-height:1.45;">' + h.detail.join('<br>') + '</div>';
+
     tr.appendChild(tdJml);
 
     var tdTot = document.createElement('td');

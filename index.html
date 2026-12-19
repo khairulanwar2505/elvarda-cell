@@ -490,7 +490,8 @@ function simpanTransaksi() {
   var kategori = document.getElementById('kategori').value;
   var produk = document.getElementById('produk').value.trim();
   var nomor = document.getElementById('nomor').value.trim();
-  if (kategori === 'PLN') {
+    if (kategori === 'PLN') {
+    nomor = nomor.split(' | ')[0].trim();
     var pNama = document.getElementById('plnNama').value.trim();
     var pDaya = document.getElementById('plnDaya').value.trim();
     var pKwh = document.getElementById('plnKwh').value.trim();

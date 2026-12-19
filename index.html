@@ -838,15 +838,20 @@ function kirimStrukWA(t) {
   if (String(t.nomor || '').indexOf(' | ') !== -1) {
     var bagian = String(t.nomor).split(' | ');
     detailTujuan = 'ID Meter: ' + bagian[0];
+    var sToken = false, sNama = false, sDaya = false, sKwh = false;
     for (var i = 1; i < bagian.length; i++) {
-      if (bagian[i].indexOf('Token: ') === 0) {
+      if (bagian[i].indexOf('Token: ') === 0 && !sToken) {
         detailTujuan += '\nToken   : *' + bagian[i].replace('Token: ', '') + '*';
-      } else if (bagian[i].indexOf('Nama: ') === 0) {
+        sToken = true;
+      } else if (bagian[i].indexOf('Nama: ') === 0 && !sNama) {
         detailTujuan += '\nNama    : ' + bagian[i].replace('Nama: ', '');
-      } else if (bagian[i].indexOf('Daya: ') === 0) {
+        sNama = true;
+      } else if (bagian[i].indexOf('Daya: ') === 0 && !sDaya) {
         detailTujuan += '\nDaya    : ' + bagian[i].replace('Daya: ', '');
-      } else if (bagian[i].indexOf('kWh: ') === 0) {
+        sDaya = true;
+      } else if (bagian[i].indexOf('kWh: ') === 0 && !sKwh) {
         detailTujuan += '\nJml kWh : ' + bagian[i].replace('kWh: ', '');
+        sKwh = true;
       }
     }
   }

@@ -539,6 +539,10 @@ function simpanTransaksi() {
   document.getElementById('modal').value = '';
   document.getElementById('jual').value = '';
   document.getElementById('pembeli').value = '';
+  if (document.getElementById('plnNama')) document.getElementById('plnNama').value = '';
+  if (document.getElementById('plnDaya')) document.getElementById('plnDaya').value = '';
+  if (document.getElementById('plnKwh')) document.getElementById('plnKwh').value = '';
+  if (document.getElementById('plnToken')) document.getElementById('plnToken').value = '';
   hargaCashTerpilih = 0;
   hargaKreditTerpilih = 0;
 
@@ -902,6 +906,10 @@ function scanStrukWijayaPay(input) {
   var st = document.getElementById('statusScanPLN');
   st.style.display = 'block';
   st.innerText = 'Sedang membaca gambar struk WijayaPay...';
+  document.getElementById('plnNama').value = '';
+  document.getElementById('plnDaya').value = '';
+  document.getElementById('plnKwh').value = '';
+  document.getElementById('plnToken').value = '';
 
   if (typeof Tesseract === 'undefined') {
     st.innerText = 'Mesin pembaca sedang dimuat, coba pilih gambar sekali lagi.';
